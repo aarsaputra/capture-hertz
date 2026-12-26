@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capture-hertz"
+version = "0.3.0"
+description = "3.5mm audio jack low-frequency signal detector, dual-window FFT monitor, lock-in prober, and JSONL audit tool"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "aarsaputra"}]
+requires-python = ">=3.10"
+dependencies = [
+    "sounddevice>=0.4.6",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://github.com/aarsaputra/capture-hertz"
+Repository = "https://github.com/aarsaputra/capture-hertz"
+Issues = "https://github.com/aarsaputra/capture-hertz/issues"
+
+[project.scripts]
+capture-hertz = "capture_hertz.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["capture_hertz*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
